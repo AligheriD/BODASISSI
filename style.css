@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* VARIABLES DE COLORES */
+:root {
+    --verde-oscuro: #2C422E;
+    --vino: #8A2532;
+    --dorado: #B5955C;
+    --crema: #F9F9F7;
+    --texto: #4A4A4A;
+}
+
+body {
+    background-color: var(--crema);
+    background-image: radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f1ea 100%);
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+/* ========================================== */
+/* PANTALLA COMPLETA (HERO SECTION)           */
+/* ========================================== */
+.hero-seccion {
+    height: 100vh;
+    width: 100%;
+    /* AQUÍ ESTÁ LA RUTA DE TU IMAGEN */
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('img/FOTO 52.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.nombres-hero {
+    font-family: 'Great Vibes', cursive;
+    font-size: 6rem; 
+    color: #ffffff;
+    line-height: 0.8;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.5); 
+}
+
+.ampersand-hero {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #ffffff;
+}
+
+.fecha-hero {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    letter-spacing: 4px;
+    margin-top: 20px;
+    text-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+}
+
+/* ========================================== */
+/* SOBRE Y SELLO DE CERA                      */
+/* ========================================== */
+#pantalla-sobre {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 9999; cursor: pointer; overflow: hidden;
+}
+
+.mitad-superior, .mitad-inferior {
+    position: absolute; left: 0; width: 100%; height: 50vh;
+    background-color: var(--verde-oscuro);
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); 
+    z-index: 1;
+}
+
+.mitad-superior { top: 0; border-bottom: 2px solid var(--dorado); }
+.mitad-inferior { bottom: 0; border-top: 1px solid rgba(255,255,255,0.1); }
+
+.sello-central {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px; height: 90px;
+    background-color: var(--vino);
+    color: var(--dorado);
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    border: 2px solid var(--dorado);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.5);
+    z-index: 2;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease;
+}
+
+.texto-abrir {
+    position: absolute; top: 60%; left: 50%;
+    transform: translateX(-50%);
+    color: var(--dorado);
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    z-index: 2; opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+#pantalla-sobre.abierto .mitad-superior { transform: translateY(-100%); }
+#pantalla-sobre.abierto .mitad-inferior { transform: translateY(100%); }
+#pantalla-sobre.abierto .sello-central { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+#pantalla-sobre.abierto .texto-abrir { opacity: 0; }
+#pantalla-sobre.oculto { visibility: hidden; }
+
+/* ========================================== */
+/* MENÚ LATERAL FLOTANTE                      */
+/* ========================================== */
+.menu-flotante {
+    position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px 0 0 10px; z-index: 1000;
+    display: flex; flex-direction: column;
+    box-shadow: -2px 0 15px rgba(0,0,0,0.15);
+}
+
+.menu-flotante a {
+    color: #333; text-decoration: none; padding: 15px 12px;
+    text-align: center; font-size: 0.65rem; font-weight: bold;
+    text-transform: uppercase; border-bottom: 1px solid #eaeaea; transition: 0.3s;
+}
+.menu-flotante a:last-child { border-bottom: none; }
+.menu-flotante a i { font-size: 1.3rem; display: block; margin-bottom: 3px; color: #4a4a4a; }
+.menu-flotante a:hover { background-color: #eaeaea; }
+
+/* ========================================== */
+/* DISEÑO DE LA TARJETA Y ANIMACIONES SCROLL  */
+/* ========================================== */
+.contenedor-principal { max-width: 550px; padding-top: 30px; }
+
+.seccion {
+    background-color: rgba(255, 255, 255, 0.85); 
+    padding: 50px 30px; margin-bottom: 30px;
+    border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-top: 4px solid var(--verde-oscuro); 
+}
+
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.titulo-seccion { font-family: 'Playfair Display', serif; color: var(--verde-oscuro); font-size: 2rem; font-style: italic; }
+.divisor-linea { width: 60px; height: 2px; background-color: var(--dorado); margin: 10px auto; }
+.txt-secundario { color: #666; font-size: 0.95rem; line-height: 1.6; }
+.txt-principal { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+/* ========================================== */
+/* TEXTOS E INICIO                            */
+/* ========================================== */
+.padres-text { font-size: 0.9rem; font-style: italic; font-family: 'Playfair Display', serif; }
+
+/* ========================================== */
+/* CONTADOR REGRESIVO                         */
+/* ========================================== */
+.bloque-tiempo {
+    background-color: var(--crema); border: 1px solid rgba(181, 149, 92, 0.3);
+    border-radius: 8px; padding: 15px 5px; width: 70px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+.numero-tiempo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--vino); font-weight: bold; display: block; line-height: 1; }
+.etiqueta-tiempo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--verde-oscuro); margin-top: 5px; display: block; }
+
+/* ========================================== */
+/* ITINERARIO (TIMELINE)                      */
+/* ========================================== */
+.timeline { position: relative; max-width: 300px; margin: 0 auto; padding: 20px 0; }
+.timeline::after { content: ''; position: absolute; width: 2px; background-color: var(--dorado); top: 0; bottom: 0; left: 20px; margin-left: -1px; }
+.timeline-item { position: relative; padding-left: 50px; margin-bottom: 30px; text-align: left; }
+.timeline-icon {
+    position: absolute; left: 4px; top: 0; width: 34px; height: 34px;
+    background-color: var(--crema); border: 2px solid var(--verde-oscuro); border-radius: 50%;
+    z-index: 1; display: flex; justify-content: center; align-items: center; color: var(--vino); font-size: 1.1rem;
+}
+.timeline-time { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: bold; color: var(--verde-oscuro); }
+.timeline-text { font-size: 0.95rem; color: #666; }
+
+/* ========================================== */
+/* BOTONES E INPUTS                           */
+/* ========================================== */
+.btn-boda { background-color: var(--verde-oscuro); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+.btn-boda:hover { background-color: var(--vino); color: white; }
+.input-boda { border: none; border-bottom: 1px solid #ccc; border-radius: 0; background-color: transparent; padding-left: 0; }
+.input-boda:focus { box-shadow: none; border-bottom: 1px solid var(--verde-oscuro); background-color: transparent; }
+.caja-banco { background-color: var(--crema); border: 1px solid rgba(181, 149, 92, 0.3); border-radius: 8px; font-family: 'Playfair Display', serif; color: var(--verde-oscuro); }
+
+/* ========================================== */
+/* ESTILOS DE FOTO EN CAPAS Y POESÍA          */
+/* ========================================== */
+.marco-foto-container {
+    position: relative;
+    width: 240px;
+    height: 320px;
+}
+
+.rectangulo-fondo {
+    position: absolute; top: -10px; left: -15px; 
+    width: 100%; height: 100%;
+    background-color: #9ba495; /* Tono verde salvia tenue */
+    z-index: 1;
+}
+
+.rectangulo-frente {
+    position: absolute; top: 15px; left: 15px; 
+    width: 100%; height: 100%;
+    border: 1px solid #5a4b43; /* Borde oscuro delgado */
+    z-index: 3;
+}
+
+.foto-cuadro {
+    position: absolute; top: 0; left: 0; 
+    width: 100%; height: 100%;
+    object-fit: cover; z-index: 2; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.frase-poetica {
+    font-family: 'Great Vibes', cursive; 
+    font-size: 2.8rem; 
+    color: #333;
+}
+
+.adorno-floral {
+    letter-spacing: 5px; 
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+.btn-calendario {
+    background-color: #9ba495; 
+    color: white; 
+    border-radius: 4px; 
+    padding: 10px 20px; 
+    font-family: 'Montserrat', sans-serif; 
+    font-size: 0.85rem; 
+    transition: 0.3s;
+}
+
+.btn-calendario:hover {
+    background-color: #7a8374;
+    color: white;
+}
+
+/* Nuevos bloques circulares para el reloj */
+.bloque-tiempo-aro {
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.numero-tiempo-aro {
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.8rem; 
+    color: #4a4a4a; 
+    width: 65px; height: 65px; 
+    border: 1px solid #ccc; 
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    margin-bottom: 5px;
+}
+
+/* ========================================== */
+/* RELOJ ESTILO VINTAGE / IMPRENTA            */
+/* ========================================== */
+.bloque-tiempo-vintage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.numero-tiempo-vintage {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 400; /* Números delgados, estilo editorial */
+    color: var(--texto);
+    line-height: 1;
+}
+
+.etiqueta-tiempo-vintage {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.2rem;
+    color: var(--dorado); /* Nombre de la unidad en color dorado hilado */
+    margin-top: 5px;
+    text-transform: lowercase; /* Minúsculas elegantes */
+}
+
+.divisor-vintage {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: rgba(181, 149, 92, 0.4); /* Línea dorada tenue para separar */
+    align-self: center;
+    line-height: 1;
+}
+
+/* ========================================== */
+/* DIVISOR CON IMAGEN FLORAL                  */
+/* ========================================== */
+.divisor-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.divisor-imagen img {
+    width: 250px; /* Ajusta este número si lo quieres más grande o pequeño */
+    opacity: 0.8; /* Lo hace ligeramente transparente para que se vea más elegante y sutil */
+}
+
+/* ========================================== */
+/* TEXTO PRINCIPAL DE INVITACIÓN              */
+/* ========================================== */
+.texto-invitacion-elegante {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    color: #5a6b7c; /* Un tono gris-azulado muy sofisticado */
+    line-height: 1.8; /* Da espacio para que respiren las líneas */
+    font-weight: 300; /* Hace que la letra se vea delgada y fina */
+    letter-spacing: 0.5px;
+    padding: 0 20px;
+}
+
+/* ========================================== */
+/* TEXTO DESTACADO (MÁS GRUESO Y OSCURO)      */
+/* ========================================== */
+/* ========================================== */
+/* TEXTO DESTACADO (MÁS GRUESO Y OSCURO)      */
+/* ========================================== */
+/* ========================================== */
+/* TEXTO DESTACADO CORREGIDO                  */
+/* ========================================== */
+/* ========================================== */
+/* TEXTO DESTACADO CON NUEVA FUENTE           */
+/* ========================================== */
+.texto-juntos {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    font-weight: 500; /* El peso 500 en Poppins es la negrilla sutil perfecta */
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================== */
+/* TARJETAS DE INDICACIONES (PARA EL EVENTO)  */
+/* ========================================== */
+.tarjeta-indicacion {
+    background-color: rgba(249, 249, 247, 0.95); /* Color crema elegante */
+    border-radius: 12px;
+    padding: 0 20px 30px 20px;
+    height: auto; /* Permite que la tarjeta se ajuste a su contenido */
+    min-height: 250px; /* Una altura base más pequeña */
+    margin-top: 40px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.icono-flotante {
+    width: 80px; 
+    height: 80px;
+    background-color: #9ba495;
+    border: 4px solid rgba(255, 255, 255, 0.5); /* Borde semitransparente como en tu imagen */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: -40px; /* Empuja el círculo hacia arriba */
+    color: #ffffff;
+    font-size: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.titulo-tarjeta {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #333333;
+}
+
+.texto-destacado-tarjeta {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #4a4a4a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.texto-tarjeta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #666666;
+    line-height: 1.6;
+    margin-top: auto; /* Esto empuja el texto suavemente hacia el centro/abajo */
+}
+
+/* ========================================== */
+/* SECCIÓN ESTIRADA A PANTALLA COMPLETA       */
+/* ========================================== */
+/* ========================================== */
+/* SECCIÓN ESTIRADA A PANTALLA COMPLETA       */
+/* ========================================== */
+.seccion-pantalla-completa {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    border-radius: 0 !important;
+    border-top: none;
+    padding-top: 80px !important; 
+    padding-bottom: 80px !important;
+}
+
+
+.itinerario-container-zigzag {
+    position: relative;
+    border-left: 2px solid #B5955C;
+    margin-left: 50%; /* Centra la línea */
+    padding: 20px 0;
+}
+
+.itinerario-item-zigzag {
+    display: flex;
+    align-items: center;
+    width: 50%; /* Cada lado ocupa la mitad */
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.itinerario-item-zigzag.left { margin-left: -50%; justify-content: flex-end; padding-right: 30px; }
+.itinerario-item-zigzag.right { margin-left: 0; justify-content: flex-start; padding-left: 30px; }
+
+.icono-circular {
+    width: 30px;
+    height: 30px;
+    background: #fcfcf9;
+    border: 2px solid #B5955C;
+    border-radius: 50%;
+    position: absolute;
+    left: -15px; /* Ajuste preciso para que caiga sobre la línea */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #B5955C;
+}
+
+
+.seccion-decorada {
+    background-image: url('img/ramas.jpg'), url('img/ramas.jpg');
+    background-position: left center, right center; /* Centradas verticalmente */
+    background-repeat: no-repeat, no-repeat;
+    background-size: 50% auto; /* La imagen ocupará el 20% del ancho de la sección */
+}
