@@ -247,16 +247,16 @@ if (formAsistencia && mensajeConfirmacion) {
 
 // 4. GALERIA
 const fotosGaleria = [
-    'img/FOTO%206.jpg',
-    'img/FOTO%2015.jpg',
-    'img/FOTO%2031.jpg',
-    'img/FOTO%2060.jpg',
-    'img/FOTO%2072.jpg',
-    'img/FOTO%2073.jpg',
-    'img/FOTO%2086.jpg',
-    'img/FOTO%2091.jpg',
-    'img/FOTO%20108.jpg',
-    'img/FOTO%20112.jpg'
+    'img/optimized/foto-6.jpg',
+    'img/optimized/foto-15.jpg',
+    'img/optimized/foto-31.jpg',
+    'img/optimized/foto-60.jpg',
+    'img/optimized/foto-72.jpg',
+    'img/optimized/foto-73.jpg',
+    'img/optimized/foto-86.jpg',
+    'img/optimized/foto-91.jpg',
+    'img/optimized/foto-108.jpg',
+    'img/optimized/foto-112.jpg'
 ];
 
 const fotoGaleriaIzq = document.querySelector('.galeria-foto-izq');

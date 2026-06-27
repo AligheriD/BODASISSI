@@ -48,7 +48,7 @@
       >
     </nav>
 
-    <audio id="cancion-boda" preload="auto" loop>
+    <audio id="cancion-boda" preload="none" loop>
       <source src="Music/cancion.mp4" type="audio/mp4" />
     </audio>
 
@@ -77,7 +77,7 @@
           <div class="marco-foto-container mx-auto">
             <div class="rectangulo-fondo"></div>
             <div class="rectangulo-frente"></div>
-            <img src="img/FOTO%2010.jpg" alt="Amor" class="foto-cuadro" />
+            <img src="img/optimized/foto-10.jpg" alt="Amor" class="foto-cuadro" loading="lazy" decoding="async" />
           </div>
 
           <h2 class="frase-poetica mt-4">
@@ -131,7 +131,7 @@
         style="
           background-image:
             linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-            url(&quot;img/FOTO 38.jpg&quot;);
+            url(&quot;img/optimized/foto-38.jpg&quot;);
           background-size: cover;
           background-position: center;
           background-attachment: fixed;
@@ -341,7 +341,7 @@
           <div class="boleto-card">
             <div class="boleto-encabezado">Boleto de asistencia</div>
             <div class="boleto-preview-image-wrapper">
-              <img id="preview-plantilla" src="img/Boleto.png" alt="Plantilla de boleto" />
+              <img id="preview-plantilla" src="img/Boleto.png" alt="Plantilla de boleto" loading="lazy" decoding="async" />
             </div>
             <div class="boleto-botones">
               <button type="button" id="btn-descargar-boleto" class="btn btn-boda mt-3">

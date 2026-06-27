@@ -24,7 +24,7 @@ body {
     height: 100vh;
     width: 100%;
     /* AQUÍ ESTÁ LA RUTA DE TU IMAGEN */
-    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('img/FOTO 52.jpg');
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('img/optimized/foto-52.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed; 
@@ -916,7 +916,7 @@ body {
 .imagen-amplia-fondo {
     position: absolute;
     inset: 0;
-    background-image: url('img/lugar.PNG');
+    background-image: url('img/optimized/lugar.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: scroll;
