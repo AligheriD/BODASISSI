@@ -310,6 +310,14 @@ body {
 .input-boda:focus { box-shadow: none; border-bottom: 1px solid var(--verde-oscuro); background-color: transparent; }
 .caja-banco { background-color: var(--crema); border: 1px solid rgba(181, 149, 92, 0.3); border-radius: 8px; font-family: 'Playfair Display', serif; color: var(--verde-oscuro); }
 
+.limite-boletos {
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--verde-oscuro);
+    opacity: 0.78;
+}
+
 #asistencia {
     width: min(92vw, 760px);
     margin-left: 50%;

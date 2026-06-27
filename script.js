@@ -39,10 +39,14 @@ const previewPlantilla = document.getElementById('preview-plantilla');
 const botonMenu = document.querySelector('.menu-toggle');
 const botonMusica = document.getElementById('btn-musica');
 const cancionBoda = document.getElementById('cancion-boda');
+const inputNombreAsistente = document.getElementById('nombre-asistente');
+const inputBoletosAsistencia = document.getElementById('boletos-asistencia');
+const limiteBoletos = document.getElementById('limite-boletos');
 const URL_SCRIPT = (window.GOOGLE_SHEETS_WEBAPP_URL || 'AQUI_PEGA_TU_URL_DE_APPS_SCRIPT').trim();
 
 let boletoActual = null;
 let boletoCanvasActual = null;
+let maxBoletosInvitacion = null;
 
 function actualizarBotonMusica(reproduciendo) {
     if (!botonMusica) return;
@@ -77,6 +81,35 @@ function mostrarMensaje(texto, tipo) {
     mensajeConfirmacion.textContent = texto;
     mensajeConfirmacion.className = `mensaje-confirmacion ${tipo}`;
 }
+
+function configurarInvitacionDesdeUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const nombre = params.get('n');
+    const pases = Number.parseInt(params.get('p'), 10);
+
+    if (nombre && inputNombreAsistente) {
+        inputNombreAsistente.value = nombre;
+    }
+
+    if (Number.isInteger(pases) && pases > 0 && inputBoletosAsistencia) {
+        maxBoletosInvitacion = pases;
+        inputBoletosAsistencia.max = String(pases);
+        inputBoletosAsistencia.placeholder = pases === 1 ? '1' : `Ej. ${Math.min(2, pases)}`;
+
+        if (pases === 1) {
+            inputBoletosAsistencia.value = '1';
+            inputBoletosAsistencia.readOnly = true;
+        }
+
+        if (limiteBoletos) {
+            limiteBoletos.textContent = pases === 1
+                ? 'Tienes 1 boleto asignado.'
+                : `Puedes confirmar hasta ${pases} boletos.`;
+        }
+    }
+}
+
+configurarInvitacionDesdeUrl();
 
 function escapeHtml(texto) {
     return String(texto)
@@ -221,10 +254,16 @@ if (formAsistencia && mensajeConfirmacion) {
             return;
         }
 
+        if (maxBoletosInvitacion && Number(boletos) > maxBoletosInvitacion) {
+            mostrarMensaje(`Esta invitación permite confirmar máximo ${maxBoletosInvitacion} boleto${maxBoletosInvitacion === 1 ? '' : 's'}.`, 'error');
+            return;
+        }
+
         const datos = {
             nombre,
             respuesta,
             boletos,
+            maxBoletos: maxBoletosInvitacion || '',
             fecha: new Date().toLocaleString('es-MX')
         };
 
