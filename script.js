@@ -39,14 +39,27 @@ const previewPlantilla = document.getElementById('preview-plantilla');
 const botonMenu = document.querySelector('.menu-toggle');
 const botonMusica = document.getElementById('btn-musica');
 const cancionBoda = document.getElementById('cancion-boda');
-const inputNombreAsistente = document.getElementById('nombre-asistente');
 const inputBoletosAsistencia = document.getElementById('boletos-asistencia');
+const grupoBoletos = document.getElementById('grupo-boletos');
 const limiteBoletos = document.getElementById('limite-boletos');
 const URL_SCRIPT = (window.GOOGLE_SHEETS_WEBAPP_URL || 'AQUI_PEGA_TU_URL_DE_APPS_SCRIPT').trim();
 
 let boletoActual = null;
 let boletoCanvasActual = null;
 let maxBoletosInvitacion = null;
+
+function llenarOpcionesBoletos(maximo) {
+    if (!inputBoletosAsistencia) return;
+
+    inputBoletosAsistencia.innerHTML = '<option value="">Selecciona una opción</option>';
+
+    for (let boleto = 1; boleto <= maximo; boleto += 1) {
+        const opcion = document.createElement('option');
+        opcion.value = String(boleto);
+        opcion.textContent = `${boleto} boleto${boleto === 1 ? '' : 's'}`;
+        inputBoletosAsistencia.appendChild(opcion);
+    }
+}
 
 function actualizarBotonMusica(reproduciendo) {
     if (!botonMusica) return;
@@ -84,27 +97,21 @@ function mostrarMensaje(texto, tipo) {
 
 function configurarInvitacionDesdeUrl() {
     const params = new URLSearchParams(window.location.search);
-    const nombre = params.get('n');
     const pases = Number.parseInt(params.get('p'), 10);
+    const maximoPermitido = Number.isInteger(pases) && pases > 0 ? pases : 10;
 
-    if (nombre && inputNombreAsistente) {
-        inputNombreAsistente.value = nombre;
-    }
+    llenarOpcionesBoletos(maximoPermitido);
 
     if (Number.isInteger(pases) && pases > 0 && inputBoletosAsistencia) {
         maxBoletosInvitacion = pases;
-        inputBoletosAsistencia.max = String(pases);
-        inputBoletosAsistencia.placeholder = pases === 1 ? '1' : `Ej. ${Math.min(2, pases)}`;
 
         if (pases === 1) {
             inputBoletosAsistencia.value = '1';
-            inputBoletosAsistencia.readOnly = true;
-        }
-
-        if (limiteBoletos) {
-            limiteBoletos.textContent = pases === 1
-                ? 'Tienes 1 boleto asignado.'
-                : `Puedes confirmar hasta ${pases} boletos.`;
+            if (grupoBoletos) {
+                grupoBoletos.classList.add('d-none');
+            }
+        } else if (limiteBoletos) {
+            limiteBoletos.textContent = `Puedes confirmar hasta ${pases} boletos.`;
         }
     }
 }
@@ -218,9 +225,15 @@ async function generarCanvasBoleto(datos) {
 
     ctx.fillStyle = '#5A116D';
     ctx.font = '600 24px "Poppins", sans-serif';
-    ctx.fillText('Boleto para', centroX, alto * 0.615);
-    ctx.font = '600 34px "Poppins", sans-serif';
-    ctx.fillText(`${datos.boletos} invitado${datos.boletos === '1' ? '' : 's'}`, centroX, alto * 0.68);
+    if (datos.boletos === '1') {
+        ctx.fillText('Boleto', centroX, alto * 0.615);
+        ctx.font = '600 34px "Poppins", sans-serif';
+        ctx.fillText('individual', centroX, alto * 0.68);
+    } else {
+        ctx.fillText('Boleto para', centroX, alto * 0.615);
+        ctx.font = '600 34px "Poppins", sans-serif';
+        ctx.fillText(`${datos.boletos} invitados`, centroX, alto * 0.68);
+    }
 
     return canvas;
 }

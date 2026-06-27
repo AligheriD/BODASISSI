@@ -317,19 +317,18 @@
               <option value="no">Lo siento, no podré asistir</option>
             </select>
           </div>
-          <div class="mb-4 text-start">
+          <div id="grupo-boletos" class="mb-4 text-start">
             <label for="boletos-asistencia" class="form-label txt-secundario small"
               >Número de boletos</label
             >
-            <input
+            <select
               id="boletos-asistencia"
               name="boletos"
-              type="number"
-              min="1"
               class="form-control input-boda"
-              placeholder="Ej. 2"
               required
-            />
+            >
+              <option value="">Selecciona una opción</option>
+            </select>
             <div id="limite-boletos" class="limite-boletos"></div>
           </div>
           <button type="submit" class="btn btn-boda w-100">
